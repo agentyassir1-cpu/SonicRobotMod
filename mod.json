@@ -1,275 +1,290 @@
 {
-	"geode": "4.5.0",
-	"gd": {
-		"win": "2.2074",
-		"android": "2.2074",
-		"mac": "2.2074",
-		"ios": "2.2074"
-	},
-    "resources": {
-    	"sprites": [
-    		"resources/*.png"
-    	],
-    	"files": [
-    		"resources/sfx/*.ogg"
-    	],
-    	"spritesheets": {
-    		"RobotSprites": [
-    			"resources/robot/sheet/*.png"
-    		]
-    	}
+  "geode": "6.1.0",
+  "gd": {
+    "win": "2.2091",
+    "android": "2.2091",
+    "mac": "2.2091",
+    "ios": "2.2091"
+  },
+  "resources": {
+    "sprites": [
+      "resources/*.png"
+    ],
+    "files": [
+      "resources/sfx/*.ogg"
+    ],
+    "spritesheets": {
+      "RobotSprites": [
+        "resources/robot/sheet/*.png"
+      ]
+    }
+  },
+  "settings": {
+    "main-config-title": {
+      "type": "title",
+      "name": "Main Config",
+      "description": "The mod's <cy>main config</c>, enable or disable the mod and set the sprite to use!"
     },
-    "settings": {
-    	"main-config-title": {
-    		"type": "title",
-    		"name": "Main Config",
-    		"description": "The mod's <cy>main config</c>, enable or disable the mod and set the sprite to use!"
-    	},
-    	"enable-sonicmod": {
-    		"type": "bool",
-    		"name": "Enable Sonic Robot (READ INFO!!)",
-    		"description": "Allows for <cy>toggling</c> the mod's main function (Sonic in the Robot Gamemode) <cg>on</c>/<cr>off</c> without the need for disabling the entire mod and restarting the game. \n\n <co>Will need a level restart on change if</c> <cs>Allow Dynamic Soft-toggle update</c> <co>is disabled</c>! \n<cr>Please make sure to restart the level you're playing after switching this setting to avoid issues!!</c>",
-    		"default": true
-    	},
-    	"selected-sprite": {
-    		"type": "string",
-    		"name": "Game Sprite (READ INFO)",
-    		"description": "Chooses which sonic game sprites' the mod will use. classic1 is Sonic 1, classic2 is Sonic 2, etc! \n\n <cr>Requires level restart to properly apply when changed mid-gameplay if</c> <co>Allow Dynamic Max Frame Updating</c> <cr>is disabled</c>",
-    		"default": "classic1",
-    		"one-of": [
-				"classic1", 
-				"classic2", 
-				"tails", 
-				"super2", 
-				"classic3", 
-				"knuckles", 
-				"super3", 
-				"mania", 
-				"supermania", 
-				"maniaknuckles",
-				"mighty",
-				"ray",
-				"metal",
-				"amy", 
-				"advance1", 
-				"advance2", 
-				"blaze1", 
-				"blaze2", 
-				"classic1enhanced", 
-				"sonic1revamped", 
-				"sonic1maniafied", 
-				"sonic3maniafied", 
-				"modernsonic",
-				"modern3k",
-				"modern3kalt",
-				"super1", 
-				"sonic2hd", 
-				"shadow", 
-				"classicshadow", 
-				"classicshadowslide",
-				"unleashedjava"
-			]
-    	},
-    	"sfx-config-title": {
-    		"type": "title",
-    		"name": "SFX Configs",
-    		"description": "All configs related to the <cy>SFX feature</c> of the mod. <cl>Enable, use globally, and customize the sound to use for each event!</c>"
-    	},
-    	"enable-sfx": {
-    		"type": "bool",
-    		"name": "Enable SFX",
-    		"description": "<cg>Enables</c> playing <cl>Sonic sound effects</c> on certain in-game events!",
-    		"default": true
-    	},
-    	"global-sfx": {
-    		"type": "bool",
-    		"name": "Global SFX",
-    		"description": "Defines whether or not should sound effects be played <cy>regardless of gamemode</c>.\n\n <cg>If on</c>, Sonic SFX will play on <cp>any gamemode</c>, <cr>if off</c> (by default) SFX will <cj>only play when in Robot gamemode</c>, aka, <cl>when Sonic is present.</c>",
-    		"enable-if": "enable-sfx",
-    		"default": false
-    	},
-		"disable-inclassic": {
-			"type": "bool",
-			"name": "Disable SFX in Classic Mode",
-			"description": "Disables the Sonic SFX from playing when in Classic Mode.",
-			"enable-if": "enable-sfx",
-			"default": false
-		},
-    	"jump-sfx": {
-    		"type": "string",
-    		"name": "Jump SFX",
-    		"description": "The Sound Effect to play on <cl>Robot Jump.</c>",
-    		"default": "classic-jump",
-    		"enable-if": "enable-sfx",
-    		"one-of": ["none",
-    			"classic-jump",
-				"cd-jump",
-				"adventure-jump",
-				"modern-jump",
-				"modern-jumponly",
-				"modern-spin",
-				"generations-jump",
-				"lostwrld-jump",
-				"lostwrld-jumponly",
-				"runners-jump"]
-    	},
-    	"orb-sfx": {
-    		"type": "string",
-    		"name": "Orb SFX",
-    		"description": "The Sound Effect to play on <cl>Orb use.</c>",
-    		"default": "none",
-    		"enable-if": "enable-sfx",
-    		"one-of": ["none",
-    			"classic-bumper",
-    			"classic-enemy-break",
-				"classic-monitor-break",
-				"s3k-electricshieldjump",
-				"adventure-homingatk",
-				"heroes-airring",
-				"heroes-boing",
-				"heroes-throw",
-				"modern-dashring",
-				"modern-homingatk",
-				"modern-lightdash",
-				"modern-railcontact",
-				"generations-balloonbreak",
-				"lostwrld-homing",
-				"runners-doublejump"]
-    	},
-    	"dash-start-sfx": {
-    		"type": "string",
-    		"name": "Dash Orb Start SFX",
-    		"description": "The Sound Effect to play when <cl>a dash orb is used.</c>",
-    		"default": "none",
-    		"enable-if": "enable-sfx",
-    		"one-of": ["none",
-				"classic-spin",
-				"cd-boost",
-				"cd-peelout",
-				"s3k-boost",
-				"adventure-homingatk",
-				"heroes-airring",
-				"heroes-homing",
-				"heroes-throw",
-				"modern-boost",
-				"modern-fullboost",
-				"modern-dashpanel",
-				"modern-dashring",
-				"modern-homingatk",
-				"modern-lightdash",
-				"generations-spin",
-				"generations-spindash",
-				"generations-spinrelease",
-				"lostwrld-dash",
-				"lostwrld-homing",
-				"lostwrld-spindash",
-				"lostwrld-step"]
-    	},
-    	"dash-stop-sfx": {
-    		"type": "string",
-    		"name": "Dash Orb Stop SFX",
-    		"description": "The Sound Effect to play when <cl>a dash orb is released.</c>",
-    		"default": "none",
-    		"enable-if": "enable-sfx",
-    		"one-of": ["none",
-				"classic-spindash-release",
-				"classic-suddenstop",
-				"s3k-boost",
-				"heroes-airring",
-				"modern-railcontact",
-				"generations-spinrelease",
-				"modern-dashring",
-				"modern-lightdash",
-				"runners-doublejump"]
-    	},
-    	"pad-sfx": {
-    		"type": "string",
-    		"name": "Pad SFX",
-    		"description": "The Sound Effect to play when <cl>a bump pad is used.</c> \n\n <co>(Doesn't play on Spider & Blue pads)</c>",
-    		"default": "none",
-    		"enable-if": "enable-sfx",
-    		"one-of": ["none",
-				"classic-spring",
-				"cd-spring",
-				"adventure-spring",
-				"heroes-airring",
-				"heroes-boing",
-				"heroes-homing",
-				"modern-spring",
-				"lostwrld-homing",
-				"lostwrld-step"]
-    	},
-    	"compat-config-title": {
-    		"type": "title",
-    		"name": "Compat & Accessibility",
-    		"description": "Configurations related to <cg>ensuring compatibility with other mods.</c> \n\n <cr>Read the info for each before changing them so you don't accidentally break anything please!</c>"
-    	},
-    	"disable-compat": {
-    		"type": "bool",
-    		"name": "Disable createRobot hiding",
-    		"description": "<cr>Disables</c> the compatibility option that hides the robot batch node & sprite in the createRobot function. \n\n <cj>This option</c> <cg>fixes</c> <cj>compatibility with Globed players</c>, but <cr>WILL break with mods like Separate Dual Icons and/or Randomize Icon or Death.</c> \n <cs>Please use carefully!</c> (Default: off)",
-			"enable-if": "enable-sonicmod",
-    		"default": false
-    	},
-		"dynamic-toggle": {
-			"type": "bool",
-			"name": "Allow Dynamic Soft-toggle update",
-			"description": "Allows for the soft toggle to dynamically enable/disable sonic without the need for restarting the level. \n\n <cr>Please note that this option checks for the presence of the Sonic Sprite on Player Update, so it MIGHT affect performance in some way FOR SOME!!</c> It's recommended to only enable if restarting the level is too much of a tiring task for you. \n <cs>Please use carefully!</c>",
-			"enable-if": "enable-sonicmod",
-			"default": false
-		},
-		"dynamic-frames": {
-			"type": "bool",
-			"name": "Allow Dynamic Max Frame Updating",
-			"description": "Allows for being able to switch sprites in the middle of playing levels and have their max frames amount update live as well, fixing the occasional missing texture issues and having some smoother animations (like mania) not fully playing out as they should. \n\n <cr>Please note that this option sets the max frame times on Player Update, so it MIGHT affect performance in some way FOR SOME!!</c> It's recommended to only enable if restarting the level is too much of a tiring task for you. \n <cs>Please use carefully!</c>",
-			"enable-if": "enable-sonicmod",
-			"default": false
-		},
-		"extras-title": {
-			"type": "title",
-			"name": "Extras",
-			"description": "Extra features that can be enabled or disabled to enhance the mod's experience. \n <cl>Read the info for each before changing them!</c> \n\n <cr>Please note that any and all compatibility issues with these features are not guaranteed to be fixed, and might not be fixed at all since they're not part of the main mod focus, so use at your own risk!</c>"
-		},
-		"sonic-ball": {
-			"type": "bool",
-			"name": "Sonic Ball",
-			"description": "Enables the Sonic Ball feature, which will show your currently selected character's rolling sprite in the ball gamemode!",
-			"enable-if": "enable-sonicmod",
-			"default": false
-		},
-		"sonic-cube": {
-			"type": "bool",
-			"name": "Sonic Cube",
-			"enable-if": "enable-sonicmod",
-			"default": false,
-			"description": "Enables the Sonic Cube feature, which will also show Sonic in the cube gamemode. \n\n <cr>Although mostly functional, might cause some issues if enabled (mainly with player rotations on some very specific situations), aside from being overall confusing, since there won't be any noticeable difference between cube and Robot.</c> \n\n <cs>Use at your own risk!</c>"
-		},
-		"cubejump-sfx": {
-    		"type": "string",
-    		"name": "Cube Jump SFX",
-    		"description": "The Sound Effect to play on <cl>Cube Jump.</c>",
-    		"default": "classic-jump",
-			"enable-if": "enable-sfx",
-    		"one-of": ["none",
-    			"classic-jump",
-				"cd-jump",
-				"adventure-jump",
-				"modern-jump",
-				"modern-jumponly",
-				"modern-spin",
-				"generations-jump",
-				"lostwrld-jump",
-				"lostwrld-jumponly",
-				"runners-jump"]
-    	}
+    "enable-sonicmod": {
+      "type": "bool",
+      "name": "Enable Sonic Robot (READ INFO!!)",
+      "description": "Allows for <cy>toggling</c> the mod's main function (Sonic in the Robot Gamemode) <cg>on</c>/<cr>off</c> without the need for disabling the entire mod and restarting the game. \n\n <co>Will need a level restart on change if</c> <cs>Allow Dynamic Soft-toggle update</c> <co>is disabled</c>! \n<cr>Please make sure to restart the level you're playing after switching this setting to avoid issues!!</c>",
+      "default": true
     },
-	"id": "saritahhh.sonicrobotmod",
-	"name": "Sonic Robot",
-	"version": "v1.1.3",
-	"developer": "Saritahhh",
-	"links": {
-		"source": "https://github.com/DeepRsnanceX/SonicRobotMod"
-	},
-	"tags": ["gameplay", "offline"],
-	"description": "Mod that turns the robot gamemode into Sonic!"
+    "selected-sprite": {
+      "type": "string",
+      "name": "Game Sprite (READ INFO)",
+      "description": "Chooses which sonic game sprites' the mod will use. classic1 is Sonic 1, classic2 is Sonic 2, etc! \n\n <cr>Requires level restart to properly apply when changed mid-gameplay if</c> <co>Allow Dynamic Max Frame Updating</c> <cr>is disabled</c>",
+      "default": "classic1",
+      "one-of": [
+        "classic1",
+        "classic2",
+        "tails",
+        "super2",
+        "classic3",
+        "knuckles",
+        "super3",
+        "mania",
+        "supermania",
+        "maniaknuckles",
+        "mighty",
+        "ray",
+        "metal",
+        "amy",
+        "advance1",
+        "advance2",
+        "blaze1",
+        "blaze2",
+        "classic1enhanced",
+        "sonic1revamped",
+        "sonic1maniafied",
+        "sonic3maniafied",
+        "modernsonic",
+        "modern3k",
+        "modern3kalt",
+        "super1",
+        "sonic2hd",
+        "shadow",
+        "classicshadow",
+        "classicshadowslide",
+        "unleashedjava"
+      ]
+    },
+    "sfx-config-title": {
+      "type": "title",
+      "name": "SFX Configs",
+      "description": "All configs related to the <cy>SFX feature</c> of the mod. <cl>Enable, use globally, and customize the sound to use for each event!</c>"
+    },
+    "enable-sfx": {
+      "type": "bool",
+      "name": "Enable SFX",
+      "description": "<cg>Enables</c> playing <cl>Sonic sound effects</c> on certain in-game events!",
+      "default": true
+    },
+    "global-sfx": {
+      "type": "bool",
+      "name": "Global SFX",
+      "description": "Defines whether or not should sound effects be played <cy>regardless of gamemode</c>.\n\n <cg>If on</c>, Sonic SFX will play on <cp>any gamemode</c>, <cr>if off</c> (by default) SFX will <cj>only play when in Robot gamemode</c>, aka, <cl>when Sonic is present.</c>",
+      "enable-if": "enable-sfx",
+      "default": false
+    },
+    "disable-inclassic": {
+      "type": "bool",
+      "name": "Disable SFX in Classic Mode",
+      "description": "Disables the Sonic SFX from playing when in Classic Mode.",
+      "enable-if": "enable-sfx",
+      "default": false
+    },
+    "jump-sfx": {
+      "type": "string",
+      "name": "Jump SFX",
+      "description": "The Sound Effect to play on <cl>Robot Jump.</c>",
+      "default": "classic-jump",
+      "enable-if": "enable-sfx",
+      "one-of": [
+        "none",
+        "classic-jump",
+        "cd-jump",
+        "adventure-jump",
+        "modern-jump",
+        "modern-jumponly",
+        "modern-spin",
+        "generations-jump",
+        "lostwrld-jump",
+        "lostwrld-jumponly",
+        "runners-jump"
+      ]
+    },
+    "orb-sfx": {
+      "type": "string",
+      "name": "Orb SFX",
+      "description": "The Sound Effect to play on <cl>Orb use.</c>",
+      "default": "none",
+      "enable-if": "enable-sfx",
+      "one-of": [
+        "none",
+        "classic-bumper",
+        "classic-enemy-break",
+        "classic-monitor-break",
+        "s3k-electricshieldjump",
+        "adventure-homingatk",
+        "heroes-airring",
+        "heroes-boing",
+        "heroes-throw",
+        "modern-dashring",
+        "modern-homingatk",
+        "modern-lightdash",
+        "modern-railcontact",
+        "generations-balloonbreak",
+        "lostwrld-homing",
+        "runners-doublejump"
+      ]
+    },
+    "dash-start-sfx": {
+      "type": "string",
+      "name": "Dash Orb Start SFX",
+      "description": "The Sound Effect to play when <cl>a dash orb is used.</c>",
+      "default": "none",
+      "enable-if": "enable-sfx",
+      "one-of": [
+        "none",
+        "classic-spin",
+        "cd-boost",
+        "cd-peelout",
+        "s3k-boost",
+        "adventure-homingatk",
+        "heroes-airring",
+        "heroes-homing",
+        "heroes-throw",
+        "modern-boost",
+        "modern-fullboost",
+        "modern-dashpanel",
+        "modern-dashring",
+        "modern-homingatk",
+        "modern-lightdash",
+        "generations-spin",
+        "generations-spindash",
+        "generations-spinrelease",
+        "lostwrld-dash",
+        "lostwrld-homing",
+        "lostwrld-spindash",
+        "lostwrld-step"
+      ]
+    },
+    "dash-stop-sfx": {
+      "type": "string",
+      "name": "Dash Orb Stop SFX",
+      "description": "The Sound Effect to play when <cl>a dash orb is released.</c>",
+      "default": "none",
+      "enable-if": "enable-sfx",
+      "one-of": [
+        "none",
+        "classic-spindash-release",
+        "classic-suddenstop",
+        "s3k-boost",
+        "heroes-airring",
+        "modern-railcontact",
+        "generations-spinrelease",
+        "modern-dashring",
+        "modern-lightdash",
+        "runners-doublejump"
+      ]
+    },
+    "pad-sfx": {
+      "type": "string",
+      "name": "Pad SFX",
+      "description": "The Sound Effect to play when <cl>a bump pad is used.</c> \n\n <co>(Doesn't play on Spider & Blue pads)</c>",
+      "default": "none",
+      "enable-if": "enable-sfx",
+      "one-of": [
+        "none",
+        "classic-spring",
+        "cd-spring",
+        "adventure-spring",
+        "heroes-airring",
+        "heroes-boing",
+        "heroes-homing",
+        "modern-spring",
+        "lostwrld-homing",
+        "lostwrld-step"
+      ]
+    },
+    "compat-config-title": {
+      "type": "title",
+      "name": "Compat & Accessibility",
+      "description": "Configurations related to <cg>ensuring compatibility with other mods.</c> \n\n <cr>Read the info for each before changing them so you don't accidentally break anything please!</c>"
+    },
+    "disable-compat": {
+      "type": "bool",
+      "name": "Disable createRobot hiding",
+      "description": "<cr>Disables</c> the compatibility option that hides the robot batch node & sprite in the createRobot function. \n\n <cj>This option</c> <cg>fixes</c> <cj>compatibility with Globed players</c>, but <cr>WILL break with mods like Separate Dual Icons and/or Randomize Icon or Death.</c> \n <cs>Please use carefully!</c> (Default: off)",
+      "enable-if": "enable-sonicmod",
+      "default": false
+    },
+    "dynamic-toggle": {
+      "type": "bool",
+      "name": "Allow Dynamic Soft-toggle update",
+      "description": "Allows for the soft toggle to dynamically enable/disable sonic without the need for restarting the level. \n\n <cr>Please note that this option checks for the presence of the Sonic Sprite on Player Update, so it MIGHT affect performance in some way FOR SOME!!</c> It's recommended to only enable if restarting the level is too much of a tiring task for you. \n <cs>Please use carefully!</c>",
+      "enable-if": "enable-sonicmod",
+      "default": false
+    },
+    "dynamic-frames": {
+      "type": "bool",
+      "name": "Allow Dynamic Max Frame Updating",
+      "description": "Allows for being able to switch sprites in the middle of playing levels and have their max frames amount update live as well, fixing the occasional missing texture issues and having some smoother animations (like mania) not fully playing out as they should. \n\n <cr>Please note that this option sets the max frame times on Player Update, so it MIGHT affect performance in some way FOR SOME!!</c> It's recommended to only enable if restarting the level is too much of a tiring task for you. \n <cs>Please use carefully!</c>",
+      "enable-if": "enable-sonicmod",
+      "default": false
+    },
+    "extras-title": {
+      "type": "title",
+      "name": "Extras",
+      "description": "Extra features that can be enabled or disabled to enhance the mod's experience. \n <cl>Read the info for each before changing them!</c> \n\n <cr>Please note that any and all compatibility issues with these features are not guaranteed to be fixed, and might not be fixed at all since they're not part of the main mod focus, so use at your own risk!</c>"
+    },
+    "sonic-ball": {
+      "type": "bool",
+      "name": "Sonic Ball",
+      "description": "Enables the Sonic Ball feature, which will show your currently selected character's rolling sprite in the ball gamemode!",
+      "enable-if": "enable-sonicmod",
+      "default": false
+    },
+    "sonic-cube": {
+      "type": "bool",
+      "name": "Sonic Cube",
+      "enable-if": "enable-sonicmod",
+      "default": false,
+      "description": "Enables the Sonic Cube feature, which will also show Sonic in the cube gamemode. \n\n <cr>Although mostly functional, might cause some issues if enabled (mainly with player rotations on some very specific situations), aside from being overall confusing, since there won't be any noticeable difference between cube and Robot.</c> \n\n <cs>Use at your own risk!</c>"
+    },
+    "cubejump-sfx": {
+      "type": "string",
+      "name": "Cube Jump SFX",
+      "description": "The Sound Effect to play on <cl>Cube Jump.</c>",
+      "default": "classic-jump",
+      "enable-if": "enable-sfx",
+      "one-of": [
+        "none",
+        "classic-jump",
+        "cd-jump",
+        "adventure-jump",
+        "modern-jump",
+        "modern-jumponly",
+        "modern-spin",
+        "generations-jump",
+        "lostwrld-jump",
+        "lostwrld-jumponly",
+        "runners-jump"
+      ]
+    }
+  },
+  "id": "saritahhh.sonicrobotmod",
+  "name": "Sonic Robot",
+  "version": "v1.1.3",
+  "developer": "Saritahhh",
+  "links": {
+    "source": "https://github.com/DeepRsnanceX/SonicRobotMod"
+  },
+  "tags": [
+    "gameplay",
+    "offline"
+  ],
+  "description": "Mod that turns the robot gamemode into Sonic!"
 }
